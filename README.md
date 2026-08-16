@@ -1,4 +1,61 @@
-#include <Servo.h>
+# Arduino Autonomous Road Mapping Robot
+
+## Description
+
+An Arduino-based autonomous road mapping robot designed to
+detect obstacles, scan the surroundings using an ultrasonic
+sensor and servo motor, and generate a 2D representation
+of the detected environment using Python.
+
+## Features
+
+- Autonomous movement
+- Ultrasonic obstacle detection
+- Servo-based scanning
+- Obstacle avoidance
+- Distance measurement
+- 2D map visualization using Python
+
+## Components Used
+
+- Arduino
+- Ultrasonic Sensor HC-SR04
+- Servo Motor
+- DC Motors
+- Motor Driver
+- Robot Chassis
+- Jumper Wires
+- Battery
+
+## Software Used
+
+- Arduino IDE
+- Python
+- Tinkercad / Proteus
+
+## Working
+
+The ultrasonic sensor measures the distance between the
+robot and surrounding objects. The servo motor rotates
+the sensor to scan different directions. Based on the
+measured distances, the robot detects obstacles and
+changes its direction. The collected distance information
+can then be processed using Python to visualize a 2D map.
+
+## Project Structure
+
+Arduino_Code/
+Python/
+Circuit_Diagram/
+Images/
+
+## Future Scope
+
+- GPS integration
+- Improved mapping
+- Real-time visualization
+- Bluetooth/Wi-Fi monitoring
+- SLAM-based mapping#include <Servo.h>
 
 Servo scanner;
 
