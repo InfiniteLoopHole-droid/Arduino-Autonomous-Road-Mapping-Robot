@@ -1,73 +1,142 @@
-# Arduino Autonomous Road Mapping Robot
+#include <Servo.h>
 
-## Project Description
+Servo scanner;
 
-An Arduino-based autonomous road mapping robot designed to detect obstacles, scan the surrounding environment using an ultrasonic sensor and servo motor, avoid obstacles, and generate a 2D map using Python.
+const int trigPin = 7;
+const int echoPin = 6;
+const int servoPin = 5;
 
-##  Objectives
+const int IN1 = 8;
+const int IN2 = 9;
+const int IN3 = 10;
+const int IN4 = 11;
 
-- Develop an autonomous mobile robot.
-- Detect obstacles using an ultrasonic sensor.
-- Scan the surroundings using a servo motor.
-- Perform obstacle avoidance.
-- Collect distance measurements.
-- Visualize the detected environment as a 2D map.
+long getDistance() {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
 
-##  Components Used
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
 
-- Arduino UNO
-- HC-SR04 Ultrasonic Sensor
-- Servo Motor
-- DC Motors
-- Motor Driver
-- Robot Chassis
-- Wheels
-- Battery
-- Jumper Wires
-- Breadboard
+  digitalWrite(trigPin, LOW);
 
-## Software Used
+  long duration = pulseIn(echoPin, HIGH, 30000);
 
-- Arduino IDE
-- Python
-- Tinkercad / Proteus
+  if (duration == 0)
+    return 400;
 
-## Working Principle
+  long distance = duration * 0.0343 / 2;
 
-The ultrasonic sensor measures the distance between the robot and nearby obstacles. The sensor is mounted on a servo motor, which rotates to scan different directions.
+  if (distance > 400)
+    distance = 400;
 
-The Arduino processes the distance measurements and controls the movement of the robot. When an obstacle is detected, the robot changes its direction to avoid collision.
+  return distance;
+}
 
-The collected distance data can be processed using Python to generate a 2D representation of the surrounding environment.
+void moveForward() {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+}
 
-## System Flow
+void stopRobot() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, LOW);
+}
 
-1. Start the robot.
-2. Initialize the ultrasonic sensor and servo motor.
-3. Move the robot forward.
-4. Measure the distance to obstacles.
-5. Rotate the servo to scan different directions.
-6. Compare the measured distances.
-7. Detect obstacles.
-8. Change the robot's direction if required.
-9. Collect mapping data.
-10. Visualize the environment using Python.
+void turnLeft() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
 
-## Project Structure
+  delay(450);
+  stopRobot();
+}
 
-```text
-Arduino-Autonomous-Road-Mapping-Robot/
-│
-├── Arduino_Code/
-│   └── road_mapping_robot.ino
-│
-├── Python/
-│   └── map_visualization.py
-│
-├── Circuit_Diagram/
-│   └── circuit.png
-│
-├── Images/
-│   └── robot.jpg
-│
-└── README.md
+void turnRight() {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+
+  delay(450);
+  stopRobot();
+}
+
+long scanAngle(int angle) {
+
+  scanner.write(angle);
+  delay(300);
+
+  long distance = getDistance();
+
+  Serial.print(angle);
+  Serial.print(",");
+  Serial.println(distance);
+
+  return distance;
+}
+
+void setup() {
+
+  Serial.begin(9600);
+
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+
+  scanner.attach(servoPin);
+  scanner.write(90);
+
+  stopRobot();
+
+  delay(1000);
+}
+
+void loop() {
+
+  long leftDistance;
+  long frontDistance;
+  long rightDistance;
+
+  leftDistance = scanAngle(150);
+  frontDistance = scanAngle(90);
+  rightDistance = scanAngle(30);
+
+  scanner.write(90);
+
+  if (frontDistance > 30) {
+
+    moveForward();
+
+  } else {
+
+    stopRobot();
+    delay(200);
+
+    if (leftDistance > rightDistance &&
+        leftDistance > 30) {
+
+      turnLeft();
+
+    } else if (rightDistance > 30) {
+
+      turnRight();
+
+    } else {
+
+      turnRight();
+      delay(400);
+    }
+  }
+
+  delay(100);
+}
