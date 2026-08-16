@@ -1,10 +1,10 @@
 # Arduino Autonomous Road Mapping Robot
 
-## 📌 Project Description
+## Project Description
 
 An Arduino-based autonomous road mapping robot designed to detect obstacles, scan the surrounding environment using an ultrasonic sensor and servo motor, avoid obstacles, and generate a 2D map using Python.
 
-## 🎯 Objectives
+##  Objectives
 
 - Develop an autonomous mobile robot.
 - Detect obstacles using an ultrasonic sensor.
@@ -13,7 +13,7 @@ An Arduino-based autonomous road mapping robot designed to detect obstacles, sca
 - Collect distance measurements.
 - Visualize the detected environment as a 2D map.
 
-## 🛠️ Components Used
+##  Components Used
 
 - Arduino UNO
 - HC-SR04 Ultrasonic Sensor
@@ -26,13 +26,13 @@ An Arduino-based autonomous road mapping robot designed to detect obstacles, sca
 - Jumper Wires
 - Breadboard
 
-## 💻 Software Used
+## Software Used
 
 - Arduino IDE
 - Python
 - Tinkercad / Proteus
 
-## ⚙️ Working Principle
+## Working Principle
 
 The ultrasonic sensor measures the distance between the robot and nearby obstacles. The sensor is mounted on a servo motor, which rotates to scan different directions.
 
@@ -40,7 +40,7 @@ The Arduino processes the distance measurements and controls the movement of the
 
 The collected distance data can be processed using Python to generate a 2D representation of the surrounding environment.
 
-## 🔄 System Flow
+## System Flow
 
 1. Start the robot.
 2. Initialize the ultrasonic sensor and servo motor.
@@ -53,7 +53,7 @@ The collected distance data can be processed using Python to generate a 2D repre
 9. Collect mapping data.
 10. Visualize the environment using Python.
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 Arduino-Autonomous-Road-Mapping-Robot/
